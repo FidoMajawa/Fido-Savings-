@@ -1,0 +1,6 @@
+{
+  "name": "Fido Savings",
+  "description": "Community savings and VSLA group financial management app for Malawi (MWK), featuring offline-first Room sync, loans, contributions, meetings, and PDF reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

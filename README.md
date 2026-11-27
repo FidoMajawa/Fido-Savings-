@@ -1,11 +1,32 @@
-<div align="center">
+# Fido Savings — Malawi Community Savings & VSLA Platform
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Fido Savings is an offline-first Android application (Kotlin + Jetpack Compose + Material 3 + Room + Retrofit + DataStore) paired with an ASP.NET Core 8 Web API and normalized PostgreSQL database designed for Malawian community savings groups, VSLAs, church groups, youth groups, and cooperatives (`MWK`).
 
-  <h1>Built with AI Studio</h2>
+## Repository Structure
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- `/app/` — Complete Android Studio project (`com.aistudio.fidosavings.mwkapp`)
+- `/backend/database/schema.sql` — Normalized PostgreSQL DDL (`NUMERIC(18,2)` monetary columns, UUID keys, `client_transaction_id` deduplication)
+- `/backend/FidoSavings.Api/` — ASP.NET Core 8 Web API with Entity Framework Core, JWT Authentication, PBKDF2 password hashing, group-level RBAC, and `/api/sync/push`
+- `/backend/API_DOCS.md` — Endpoint reference
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Running the Android App
 
-</div>
+1. Open the root project in Android Studio or build with Gradle (`gradle :app:assembleDebug`).
+2. On the Sign In screen, either register a new Malawian phone number (`0999...` / `0888...`) or tap **Load Malawi VSLA Demo Workspace** to explore *Area 25 Unity VSLA* immediately offline.
+3. Configure your backend server URL anytime under **Profile → Offline Sync & Backend API**.
+
+## Running the ASP.NET Core + PostgreSQL Backend
+
+1. Create a PostgreSQL database `fido_savings` and run `/backend/database/schema.sql`.
+2. Export environment variables:
+   ```bash
+   export POSTGRES_PASSWORD="your-strong-db-password"
+   export JWT_SIGNING_KEY="your-32-plus-character-signing-key"
+   ```
+3. Run the API:
+   ```bash
+   cd backend/FidoSavings.Api
+   dotnet restore
+   dotnet run --urls http://0.0.0.0:5080
+   ```
+4. Point the Android app's **Backend API Base URL** to `http://10.0.2.2:5080/` (Android emulator) or your deployed HTTPS endpoint.

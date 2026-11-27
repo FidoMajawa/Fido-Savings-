@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Fido Savings</string>
+    <string name="notification_channel_id">fido_savings_alerts</string>
+    <string name="notification_channel_name">Fido Savings Alerts</string>
+    <string name="notification_channel_desc">Contribution reminders, loan approvals, repayment due dates, and group announcements</string>
+</resources>
